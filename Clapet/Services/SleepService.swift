@@ -71,6 +71,14 @@ class SleepService: ObservableObject {
                         AppDelegate.hideApplication()
                     }
                 }
+            } else if self.pmsetAccessible! && !self.alreadySetup {
+                // If pmset is already accessible (e.g., sudoers configured by another program), mark setup as done since we don't go
+                // through the setup workflow above.
+                self.alreadySetup = true
+                self.automatic = true
+                if !self.showDockIcon {
+                    AppDelegate.hideApplication()
+                }
             }
             
             //trigger automatic change after its value has been
